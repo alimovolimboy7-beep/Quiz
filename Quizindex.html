@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Vocabulary Quiz - Bodie: Ghost Town</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --border: #e2e8f0;
+            --correct: #16a34a;
+            --correct-bg: #dcfce7;
+            --incorrect: #dc2626;
+            --incorrect-bg: #fee2e2;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0 0 10px 0; color: var(--primary); }
+        p { margin: 0; color: #64748b; }
+
+        .section-title {
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary);
+            color: var(--text);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: grid;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .option-label:hover {
+            background-color: #f1f5f9;
+        }
+
+        .option-label input {
+            margin-right: 12px;
+        }
+
+        /* Result Styles */
+        .card.correct {
+            background-color: var(--correct-bg);
+            border-color: var(--correct);
+        }
+
+        .card.incorrect {
+            background-color: var(--incorrect-bg);
+            border-color: var(--incorrect);
+        }
+
+        .explanation {
+            margin-top: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+            display: none;
+        }
+
+        .card.correct .explanation {
+            display: block;
+            color: var(--correct);
+        }
+
+        .card.incorrect .explanation {
+            display: block;
+            color: var(--incorrect);
+        }
+
+        .actions {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        #score-board {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #score-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>IELTS Vocabulary Practice Quiz</h1>
+        <p>Text 2: Bodie - America's Most Famous Ghost Town</p>
+    </header>
+
+    <div id="score-board">
+        <div id="score-text"></div>
+    </div>
+
+    <form id="quiz-form">
+        <h2 class="section-title">Part 1: Definitions, Synonyms & Parts of Speech (Questions 1–25)</h2>
+        <div id="part1-container"></div>
+
+        <h2 class="section-title">Part 2: Contextual Usage & Sentence Completion (Questions 26–50)</h2>
+        <div id="part2-container"></div>
+
+        <div class="actions">
+            <button type="button" class="btn" onclick="submitQuiz()">Submit Answers</button>
+        </div>
+    </form>
+</div>
+
+<script>
+const quizData = [
+    // Part 1: Definitions & Synonyms (1-25)
+    { q: "What is the definition of 'peek'?", options: ["To look quickly or secretly", "To hide completely", "To break into pieces", "To speak softly"], answer: 0 },
+    { q: "Which word is a synonym for 'broken-down'?", options: ["Brand new", "Ruined", "Wealthy", "Authentic"], answer: 1 },
+    { q: "If an object is 'rusty', what covers its surface?", options: ["Dust", "Water", "Reddish-brown decay", "Paint"], answer: 2 },
+    { q: "What does 'situated' mean?", options: ["Moving quickly", "Located in a particular place", "Hidden underwater", "Destroyed by fire"], answer: 1 },
+    { q: "A 'valley' is described as:", options: ["High mountain peak", "Low land between hills or mountains", "A deep tunnel under the ground", "A body of water"], answer: 1 },
+    { q: "What are 'foothills'?", options: ["Valleys near rivers", "Low hills at the base of a mountain", "Rocky passages", "Tall trees"], answer: 1 },
+    { q: "Which word means 'likely to become; expected; potential'?", options: ["Prospective", "Authentic", "Toxic", "Invisible"], answer: 0 },
+    { q: "A person who digs for minerals is called a:", options: ["Inhabitant", "Miner", "Enemy", "Haven"], answer: 1 },
+    { q: "Which word is a synonym for 'wealthy'?", options: ["Poor", "Toxic", "Rich", "Authentic"], answer: 2 },
+    { q: "An 'inhabitant' is:", options: ["A visitor", "A person who lives in a place", "A builder", "A ghost"], answer: 1 },
+    { q: "What part of speech is the word 'devise' as used in 'to plan or invent a method'?", options: ["Noun", "Adjective", "Verb", "Adverb"], answer: 2 },
+    { q: "What does 'extract' mean?", options: ["To build up", "To take or obtain from a source", "To destroy completely", "To leave behind"], answer: 1 },
+    { q: "A 'trace' refers to:", options: ["A huge amount", "A very small amount of something", "A heavy object", "A tool"], answer: 1 },
+    { q: "What is 'ore'?", options: ["Rock from which metal is obtained", "A small particle of water", "A type of wooden structure", "A sudden wind"], answer: 0 },
+    { q: "What is the synonym of 'obtain'?", options: ["Lose", "Acquire", "Destroy", "Decay"], answer: 1 },
+    { q: "Which word defines 'a very small piece of matter'?", options: ["Structure", "Particle", "Haven", "Ore"], answer: 1 },
+    { q: "What does 'consistency' refer to?", options: ["The weight of an object", "The speed of movement", "The texture or thickness of a substance", "The age of a building"], answer: 2 },
+    { q: "To 'soak' means to:", options: ["Make thoroughly wet", "Dry completely", "Break apart", "Burn down"], answer: 0 },
+    { q: "What is 'preservation'?", options: ["The act of destroying", "The act of keeping something safe", "The process of building", "The state of decay"], answer: 1 },
+    { q: "Which word means 'the work of keeping in good condition'?", options: ["Maintenance", "Preservation", "Consistency", "Structure"], answer: 0 },
+    { q: "What does 'gust' mean when used as a verb?", options: ["To shine brightly", "To blow strongly in sudden bursts", "To rain heavily", "To freeze over"], answer: 1 },
+    { q: "Which word is an antonym for 'strengthen'?", options: ["Weaken", "Thrive", "Maintain", "Devise"], answer: 0 },
+    { q: "What is a 'haven'?", options: ["A dangerous place", "A safe place or refuge", "An old mining town", "A deep cave"], answer: 1 },
+    { q: "Which word means 'real; genuine'?", options: ["Toxic", "Authentic", "Invisible", "Prospective"], answer: 1 },
+    { q: "What does 'perceive' mean?", options: ["To see, understand, or regard as", "To ignore completely", "To rebuild", "To move away"], answer: 0 },
+
+    // Part 2: Contextual Usage (26-50)
+    { q: "The old abandoned house had a _____ car parked in the overgrown driveway.", options: ["rusty", "prospective", "toxic", "authentic"], answer: 0 },
+    { q: "The ghost town is _____ in a remote valley surrounded by high mountains.", options: ["devised", "situated", "soaked", "tunnelled"], answer: 1 },
+    { q: "In search of gold, many _____ moved to California during the 19th century.", options: ["particles", "structures", "miners", "traces"], answer: 2 },
+    { q: "Despite its age, the wooden church is still a sturdy _____.", options: ["structure", "trace", "enemy", "consistency"], answer: 0 },
+    { q: "Only a few _____ remain of the ancient fortress after centuries of neglect.", options: ["particles", "remains", "foothills", "gusts"], answer: 1 },
+    { q: "Engineers had to _____ a new method to extract gold from the hard rock.", options: ["rot", "devise", "fall apart", "perceive"], answer: 1 },
+    { q: "Workers needed to _____ the valuable minerals from deep underground.", options: ["soak", "extract", "average", "tunnel"], answer: 1 },
+    { q: "There was no _____ of water left in the dry desert stream.", options: ["trace", "haven", "ore", "maintenance"], answer: 0 },
+    { q: "You must _____ the seeds in water overnight before planting them.", options: ["gust", "soak", "thrive", "average"], answer: 1 },
+    { q: "The historic site is protected by strict law to ensure its _____.", options: ["preservation", "enemy", "ore", "consistency"], answer: 0 },
+    { q: "Regular _____ is required to stop old wooden buildings from rotting.", options: ["maintenance", "particle", "gust", "valley"], answer: 0 },
+    { q: "A strong _____ of wind blew open the doors of the abandoned cabin.", options: ["trace", "gust", "haven", "particle"], answer: 1 },
+    { q: "Without care, exposure to heavy rain will cause the timber to _____.", options: ["thrive", "rot", "strengthen", "obtain"], answer: 1 },
+    { q: "The community worked together to _____ the old wooden bridge against storms.", options: ["fall apart", "strengthen", "consume", "peek"], answer: 1 },
+    { q: "If the foundation weakens, the entire building will eventually _____.", options: ["thrive", "fall apart", "soak", "obtain"], answer: 1 },
+    { q: "The local museum works hard to _____ historical artifacts for future generations.", options: ["maintain", "consume", "tunnel", "perceive"], answer: 0 },
+    { q: "Workers had to _____ through the mountain to construct the new road.", options: ["tunnel", "rot", "peek", "average"], answer: 0 },
+    { q: "The quiet village served as a safe _____ for artists seeking peace.", options: ["haven", "miner", "particle", "ore"], answer: 0 },
+    { q: "Businesses tend to _____ in areas with strong economic activity.", options: ["rot", "thrive", "fall apart", "consume"], answer: 1 },
+    { q: "Bacteria are so tiny that they are almost _____ to the naked eye.", options: ["authentic", "invisible", "wealthy", "toxic"], answer: 1 },
+    { q: "Fire can quickly _____ hundreds of old wooden structures.", options: ["perceive", "consume", "strengthen", "soak"], answer: 1 },
+    { q: "Chemical waste from old factories can make local rivers _____.", options: ["authentic", "toxic", "prospective", "rusty"], answer: 1 },
+    { q: "The town was completely _____ after the gold mines ran dry.", options: ["abandoned", "wealthy", "consistent", "authentic"], answer: 0 },
+    { q: "Visitors can see _____ artifacts preserved from the 1800s in the local museum.", options: ["toxic", "authentic", "invisible", "broken-down"], answer: 1 },
+    { q: "Many people _____ ghost towns as spooky, but historians see them as valuable.", options: ["perceive", "devise", "extract", "tunnel"], answer: 0 }
+];
+
+function renderQuiz() {
+    const part1Container = document.getElementById('part1-container');
+    const part2Container = document.getElementById('part2-container');
+
+    quizData.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.id = `q${index}`;
+
+        let optionsHTML = '';
+        q.options.forEach((opt, optIdx) => {
+            optionsHTML += `
+                <label class="option-label">
+                    <input type="radio" name="question${index}" value="${optIdx}">
+                    ${opt}
+                </label>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="question-text">${index + 1}. ${q.q}</div>
+            <div class="options">${optionsHTML}</div>
+            <div class="explanation" id="exp${index}"></div>
+        `;
+
+        if (index < 25) {
+            part1Container.appendChild(card);
+        } else {
+            part2Container.appendChild(card);
+        }
+    });
+}
+
+function submitQuiz() {
+    let score = 0;
+
+    quizData.forEach((q, index) => {
+        const card = document.getElementById(`q${index}`);
+        const selected = document.querySelector(`input[name="question${index}"]:checked`);
+        const explanation = document.getElementById(`exp${index}`);
+
+        card.classList.remove('correct', 'incorrect');
+
+        if (selected) {
+            const answerVal = parseInt(selected.value);
+            if (answerVal === q.answer) {
+                score++;
+                card.classList.add('correct');
+                explanation.innerText = "✓ Correct!";
+            } else {
+                card.classList.add('incorrect');
+                explanation.innerText = `✗ Incorrect. Correct answer: ${q.options[q.answer]}`;
+            }
+        } else {
+            card.classList.add('incorrect');
+            explanation.innerText = `✗ Unanswered. Correct answer: ${q.options[q.answer]}`;
+        }
+    });
+
+    const scoreBoard = document.getElementById('score-board');
+    const scoreText = document.getElementById('score-text');
+    scoreText.innerText = `Your Score: ${score} / 50 (${Math.round((score/50)*100)}%)`;
+    scoreBoard.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
